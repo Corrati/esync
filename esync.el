@@ -3,13 +3,13 @@
   (let ((default-directory directory))
     
     (unless (= (call-process "git" nil nil nil "add" ".") 0) 
-      (error "git add failed"))
+      (error "git add failed on %s" directory))
     
     (unless (= (call-process "git" nil nil nil "commit" "-m" message) 0)
-      (error "git commit failes"))
+      (error "git commit failes on %s" directory))
     
     (unless (= (call-process "git" nil nil nil "push") 0)
-      (error "git push failed"))))
+      (error "git push failed on %s" directory))))
 
 (defun esync-push (root)
   "sync recursively all repo"
@@ -28,14 +28,15 @@
 		  (message "doing for %s" path)
 		  (sync-repo 
 		  path
-		  (format-time-string "%d/%m/%Y %H:%M:%S"))))))))))) ;Sync the repo
+		  (format-time-string "%d/%m/%Y %H:%M:%S"))))))
+	   (esync-push path)))))) ;Sync the repo
 
 (defun esync-pull ()
   (interactive)
   
   )
   
-(esync-push "/Users/corrati/test/")
+(esync-push "/Users/corrati/.config/emacs/")
 
 ;; for verify if directory exist (file-directory-p)
 
